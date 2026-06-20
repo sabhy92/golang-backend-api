@@ -1,0 +1,33 @@
+{
+  "server": {
+    "listen_addr": ":8080",
+    "read_timeout_ms": 5000,
+    "write_timeout_ms": 10000,
+    "idle_timeout_ms": 30000,
+    "shutdown_timeout_ms": 10000
+  },
+  "auth": {
+    "enabled": false,
+    "secrets": ["replace-me"]
+  },
+  "enable_pprof": true,
+  "routes": [
+    {
+      "id": "users-api",
+      "path_prefix": "/api/users/",
+      "upstream": "http://localhost:9090",
+      "methods": ["GET", "POST"],
+      "rate_limit_rps": 20,
+      "rate_limit_burst": 40,
+      "timeout_ms": 2000,
+      "retries": 1,
+      "require_auth": false,
+      "allowed_audiences": ["internal"],
+      "circuit_breaker": {
+        "failure_threshold": 5,
+        "open_for_ms": 10000,
+        "half_open_requests": 2
+      }
+    }
+  ]
+}
